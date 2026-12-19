@@ -142,3 +142,5 @@ Standard library only, Python 3.11 or later. The tests run in-process; the demo 
 ## Credits
 
 Architected and directed by [Joshua Vivo](https://github.com/joshuavivo) ([Shadow Vivo LLC](https://shadowvivo.com)), built with AI assistance (Claude). The design and the judgment are mine.
+
+If you want this kind of work done on your own system, you can reach me through https://shadowvivo.com.
