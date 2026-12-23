@@ -7,6 +7,10 @@ This file starts on 2026-11-21; earlier changes are in the git history and the m
 
 Fixes to the audited ("after") app, found by an AI review.
 
+### Added
+- `make demo` (`demo.py`) runs each attack on both apps and prints the result, with a test. `make` takes `PYTHON=`.
+- The README opens with a recording of the demo; the detail is folded below it.
+
 ### Fixed
 - **F9: the error detail is now really kept.** REPORT.md says the detail of a server error is kept
   on the server under the reference the person sees. `after.py` stored only a one-line `repr`. It
