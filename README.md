@@ -3,6 +3,40 @@
 [![tests](https://github.com/joshuavivo/ai-built-app-teardown/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/joshuavivo/ai-built-app-teardown/actions/workflows/tests.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-informational)](LICENSE)
 
+**An app can pass every demo and still let a stranger in.**
+
+This is a small booking app, built the way a fast first version often comes out of an AI coding tool, then audited and fixed. The dog groomer and all the data are made up, and the holes were planted.
+
+**[Read the report](REPORT.md)**: the plain-English write-up a business owner would get.
+
+![A table of nine attacks. Each one worked on the app before the fixes and is blocked after.](docs/demo.gif)
+
+*Real output of `make demo`, slowed down, with captions added.*
+
+## Try it
+
+```sh
+git clone https://github.com/joshuavivo/ai-built-app-teardown.git
+cd ai-built-app-teardown
+make demo
+```
+
+Python 3.11 or newer. Nothing else to install. It attacks only the app in this folder. The `python3` that comes with a Mac is older; with a newer one installed, use for example `make demo PYTHON=python3.14`.
+
+## What it shows
+
+- **Nine planted holes**, from a payment key any visitor could copy to an $85 groom for one cent.
+- **Each one proven** by a test that runs the attack.
+- **Each one fixed**, and the same test now fails to get in.
+- **Real customers still get through:** a second set of tests checks the fixed app works.
+
+## More detail
+
+Click a line to open it.
+
+<details>
+<summary><a name="background"></a><b>Background</b></summary>
+
 **An app can pass every demo and still hand a stranger your payment account, your customer list or
 a free checkout.** This is what an audit of one looks like: each hole found, proven with a test that
 runs the attack, fixed, and kept fixed.
@@ -16,7 +50,10 @@ one with a test that runs the attack, fix it, and keep the test so it stays fixe
 
 **Start with [REPORT.md](REPORT.md).** It's the plain-English write-up a business owner would get.
 
-## The nine findings
+</details>
+
+<details>
+<summary><a name="the-nine-findings"></a><b>The nine findings</b></summary>
 
 | # | Finding | Who could do it | What they'd get | Severity |
 |---|---|---|---|---|
@@ -42,7 +79,10 @@ flowchart LR
   C --> K["keep the test<br/>so it can't come back"]
 ```
 
-## Three of them, in code
+</details>
+
+<details>
+<summary><a name="three-of-them-in-code"></a><b>Three of them, in code</b></summary>
 
 **F2 — the session cookie was the user id.** Change `uid=2` to `uid=1` in your browser and you're the owner.
 
@@ -78,18 +118,25 @@ amount = seed.SERVICES[service]
 
 The other six — the shipped payment secret, the IDOR on bookings, the unprotected export, unlimited login attempts, MD5 passwords, and the stack-trace leak — are in [REPORT.md](REPORT.md), each with its own before/after and test.
 
-## What's here
+</details>
+
+<details>
+<summary><a name="whats-here"></a><b>What's here</b></summary>
 
 | File | What it is |
 |---|---|
 | `before.py` | The app as first written. Each flaw is tagged `F1`–`F9` |
 | `after.py` | The same app, same routes, same data, with each fix tagged |
 | `exploits.py` | One attack per finding. Returns `True` if the attack worked |
+| `demo.py` | Runs every attack on both apps and prints the results |
 | `tests/` | Each attack must work on `before` and fail on `after`, and the fixed app must still work for customers |
 | `seed.py` | The made-up customers and bookings |
 | `web.py` | A few lines of request plumbing and an in-process test client |
 
-## Run it
+</details>
+
+<details>
+<summary><a name="run-it"></a><b>Run it</b></summary>
 
 ```bash
 python3 -W error::ResourceWarning -m unittest discover -s tests    # the proof (what CI runs)
@@ -111,7 +158,10 @@ curl -b cookies.txt http://127.0.0.1:8001/api/me
 # {"email": "alex@example.com", "name": "Alex Moreno"}
 ```
 
-## Limits
+</details>
+
+<details>
+<summary><a name="limits"></a><b>Limits</b></summary>
 
 - Nine fixed findings do not make this app secure. The nine flaws in `before.py` are deliberate
   (each is tagged there with its finding number), so this repo shows the method on an app
@@ -138,6 +188,8 @@ curl -b cookies.txt http://127.0.0.1:8001/api/me
   real app with state-changing GET requests or older browsers needs one.
 
 Standard library only, Python 3.11 or later. The tests run in-process; the demo servers listen on 127.0.0.1 only.
+
+</details>
 
 ## Credits
 
