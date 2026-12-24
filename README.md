@@ -3,15 +3,18 @@
 [![tests](https://github.com/joshuavivo/ai-built-app-teardown/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/joshuavivo/ai-built-app-teardown/actions/workflows/tests.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-informational)](LICENSE)
 
-**An app can pass every demo and still let a stranger in.**
+**An app can pass every demo and still let a stranger in.** This one looks the way a fast first version from an AI coding tool often does. I planted nine holes in it, then audited and fixed it.
 
-This is a small booking app, built the way a fast first version often comes out of an AI coding tool, then audited and fixed. The dog groomer and all the data are made up, and the holes were planted.
+![A shop looks finished until its side wall falls away and a burglar is climbing in. A table shows nine attacks: each worked before the fixes and is blocked after. New boards cover the hole.](docs/demo.gif)
+
+*Real output of `make demo`, slowed down. Drawings and captions added. The dog groomer and all the data are made up, and the holes were planted.*
 
 **[Read the report](REPORT.md)**: the plain-English write-up a business owner would get.
 
-![A table of nine attacks. Each one worked on the app before the fixes and is blocked after.](docs/demo.gif)
-
-*Real output of `make demo`, slowed down, with captions added.*
+- **Nine planted holes**, from a payment key any visitor could copy to an $85 groom for one cent.
+- **Each one proven** by a test that runs the attack.
+- **Each one fixed**, and the same test now fails to get in.
+- **Real customers still get through:** a second set of tests checks that.
 
 ## Try it
 
@@ -21,18 +24,18 @@ cd ai-built-app-teardown
 make demo
 ```
 
-Python 3.11 or newer. Nothing else to install. It attacks only the app in this folder. The `python3` that comes with a Mac is older; with a newer one installed, use for example `make demo PYTHON=python3.14`.
-
-## What it shows
-
-- **Nine planted holes**, from a payment key any visitor could copy to an $85 groom for one cent.
-- **Each one proven** by a test that runs the attack.
-- **Each one fixed**, and the same test now fails to get in.
-- **Real customers still get through:** a second set of tests checks the fixed app works.
+Needs Python 3.11+. Nothing else to install. It attacks only the app in this folder.
 
 ## More detail
 
 Click a line to open it.
+
+<details>
+<summary><a name="on-a-mac"></a><b>On a Mac</b></summary>
+
+The `python3` that comes with a Mac is older than 3.11. With a newer one installed, name it: `make demo PYTHON=python3.14`.
+
+</details>
 
 <details>
 <summary><a name="background"></a><b>Background</b></summary>
